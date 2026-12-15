@@ -13,6 +13,8 @@ Aplicación web full stack con **autenticación JWT** y **CRUD de estudiantes**.
 
 ```
 evaluacion-final-estudiantes/
+├── database/script_bd.sql           script de la base de datos MySQL
+├── docs/capturas/                   capturas de la aplicación, la API y MySQL
 ├── backend/                         API REST Spring Boot
 │   └── src/main/java/pe/edu/uncp/estudiantes/
 │       ├── auth/          POST /register y POST /login
@@ -37,7 +39,8 @@ evaluacion-final-estudiantes/
 
 ## 1. Base de datos
 
-En MySQL Workbench ejecuta:
+Abre y ejecuta en MySQL Workbench el script [`database/script_bd.sql`](database/script_bd.sql).
+Crea la base, el usuario de la aplicación, las tablas y los estudiantes de ejemplo. Su parte principal es:
 
 ```sql
 CREATE DATABASE IF NOT EXISTS evaluacion_final_daw CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -115,4 +118,46 @@ Errores en JSON: 400 (datos inválidos, con el detalle por campo), 401 (sin toke
 
 ## Capturas
 
-Ver la carpeta [`docs/capturas`](docs/capturas).
+### Inicio de sesión
+![Login](docs/capturas/01-login.png)
+
+### Tabla de estudiantes (datos leídos desde MySQL)
+![Tabla de estudiantes](docs/capturas/17-app-tabla-mysql.png)
+
+### Registrar un estudiante
+![Formulario de registro](docs/capturas/18-app-registro-estudiante.png)
+
+![Estudiante registrado](docs/capturas/19-app-estudiante-registrado.png)
+
+### Validaciones y duplicados
+![Validaciones del formulario](docs/capturas/07-formulario-validacion.png)
+
+![DNI duplicado](docs/capturas/10-dni-duplicado.png)
+
+### Editar y eliminar
+![Editar estudiante](docs/capturas/11-editar-estudiante.png)
+
+![Confirmar eliminación](docs/capturas/13-confirmar-eliminacion.png)
+
+### Sesión expirada (token inválido)
+![Sesión expirada](docs/capturas/15-sesion-expirada.png)
+
+### Diseño responsivo
+<img src="docs/capturas/16-responsive-celular.png" alt="Vista en celular" width="300">
+
+### MySQL: tabla estudiantes en Workbench
+![MySQL Workbench](docs/capturas/20-mysql-workbench-estudiantes.png)
+
+### MySQL: contraseñas cifradas con BCrypt y estructura de la tabla
+![Usuarios con BCrypt](docs/capturas/23-mysql-usuarios-bcrypt.png)
+
+### API: login con JWT y acceso a /students
+![Login con JWT](docs/capturas/22-api-login-token.png)
+
+### API: acceso sin token (401)
+![Acceso sin token](docs/capturas/21-api-sin-token-401.png)
+
+### Pruebas automáticas del backend
+![Pruebas](docs/capturas/24-pruebas-backend.png)
+
+Todas las capturas están en [`docs/capturas`](docs/capturas).
