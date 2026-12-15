@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -28,9 +29,10 @@ public class EstudianteController {
         this.service = service;
     }
 
+    /** Lista todos; con ?q= filtra por código, DNI, nombres, apellidos o carrera. */
     @GetMapping
-    public List<EstudianteResponse> listar() {
-        return service.listar(null);
+    public List<EstudianteResponse> listar(@RequestParam(required = false) String q) {
+        return service.listar(q);
     }
 
     @PostMapping
